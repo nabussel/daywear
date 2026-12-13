@@ -47,7 +47,7 @@ self.onmessage = async ({ data: { id, pixels } }) => {
         .sort((a, b) => b.score - a.score)
         .slice(0, 3)
         .map((x) => x.label);
-    const [type, ...alternatives] = top(types);
+    const [type, ...alternatives] = top(types.filter((type) => labels[type]));
     self.postMessage({ id, type, alternatives, color: top(colors)[0] });
   } catch (e) {
     console.error(e);

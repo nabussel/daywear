@@ -1,3 +1,4 @@
+import { styleIssue } from "./compatibility.js";
 import { group, defaults } from "./catalog.js";
 const neutrals = ["Black", "White", "Cream", "Gray", "Brown", "Navy", "Beige"];
 const formal = ["Dress pants", "Blazer", "Dress shoes", "Loafers"];
@@ -64,6 +65,7 @@ export function outfits(
       if (layer) pieces.push(layer);
       if (anchor === "Accessories") pieces.push(pin);
       if (pin && !pieces.includes(pin)) continue;
+      if (styleIssue(pieces)) continue;
       let value = pieces.reduce((s, x) => s + scores.get(x), 0);
       for (let i = 0; i < pieces.length; i++)
         for (let j = 0; j < i; j++) value += match(pieces[i], pieces[j]);

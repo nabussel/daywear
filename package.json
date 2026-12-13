@@ -2,6 +2,8 @@
   "dependencies": {
     "@fontsource-variable/bricolage-grotesque": "^5.3.1",
     "@fontsource-variable/dm-sans": "^5.3.1",
+    "@napi-rs/keyring": "^2.1.2",
+    "@siwc/local": "file:vendor/siwc-local-0.1.0-daywear.2.tgz",
     "lucide": "^1.88.0",
     "onnxruntime-web": "^1.31.1"
   },
@@ -14,6 +16,9 @@
     "preview": "vite preview --host 0.0.0.0",
     "test": "node --test tests/*.test.js",
     "test:browser": "node tests/browser.js",
+    "test:smoke": "node --test tests/smoke.js",
+    "test:workflows": "node --test tests/workflows.js",
+    "validate": "npm test && npm run build && npm run test:smoke && npm run test:workflows && npm run test:browser",
     "model": "node model.mjs",
     "predev": "node model.mjs",
     "prebuild": "node model.mjs"

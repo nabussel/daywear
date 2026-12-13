@@ -13,6 +13,7 @@
     <title>Daywear · Personal closet</title>
   </head>
   <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
     <header>
       <div class="wrap">
         <button class="brand" data-page="Today">
@@ -20,6 +21,13 @@
         </button>
         <nav></nav>
         <div class="actions">
+          <button
+            class="icon search"
+            data-act="search-closet"
+            aria-label="Search closet"
+          >
+            <i data-lucide="search"></i>
+          </button>
           <button class="icon" aria-label="Settings" data-act="settings">
             <i data-lucide="settings-2"></i></button
           ><button class="primary" data-act="add">
@@ -28,7 +36,7 @@
         </div>
       </div>
     </header>
-    <main class="wrap"></main>
+    <main class="wrap" id="main-content" tabindex="-1"></main>
     <dialog></dialog>
     <div id="notice" role="status"></div>
     <script type="module" src="./src/main.js"></script>

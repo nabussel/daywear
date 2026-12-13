@@ -46,6 +46,7 @@ export const groups = {
     "Belt",
     "Scarf",
     "Sunglasses",
+    "Eyeglasses",
     "Bag",
     "Necklace",
   ],
@@ -94,6 +95,7 @@ export function defaults(type) {
     "Polo shirt",
     "Dress",
     "Sunglasses",
+    "Eyeglasses",
   ];
   return {
     weight: warm.includes(type)

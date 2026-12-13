@@ -1,20 +1,29 @@
-let database;
-function openDatabase() {
-  return (database ??= new Promise((resolve, reject) => {
-    const open = indexedDB.open("daywear", 1);
-    open.onupgradeneeded = () =>
-      open.result.createObjectStore("items", { keyPath: "id" });
-    open.onsuccess = () => resolve(open.result);
-    open.onerror = () => reject(open.error);
-  }));
+const databases = new Map();
+function openDatabase(store) {
+  if (!databases.has(store)) {
+    databases.set(
+      store,
+      new Promise((resolve, reject) => {
+        const open = indexedDB.open(
+          store === "items" ? "daywear" : "daywear-previews",
+          1,
+        );
+        open.onupgradeneeded = () =>
+          open.result.createObjectStore(store, { keyPath: "id" });
+        open.onsuccess = () => resolve(open.result);
+        open.onerror = () => reject(open.error);
+      }),
+    );
+  }
+  return databases.get(store);
 }
-export async function transact(operation) {
-  const db = await openDatabase();
+export async function transact(operation, store = "items") {
+  const db = await openDatabase(store);
   return new Promise((resolve, reject) => {
-    const tx = db.transaction("items", "readwrite");
+    const tx = db.transaction(store, "readwrite");
     tx.onabort = () => reject(tx.error);
     try {
-      const result = operation(tx.objectStore("items"));
+      const result = operation(tx.objectStore(store));
       tx.oncomplete = () => resolve(result?.result);
     } catch (e) {
       tx.abort();
@@ -68,4 +77,32 @@ export async function validate(data) {
     await img.decode();
   }
   return data.items;
+}
+
+export async function validateOutfitBackup(data) {
+  const { outfits = [], previews = [] } = data;
+  if (!Array.isArray(outfits) || !Array.isArray(previews)) throw Error("Invalid outfit backup.");
+  const keys = new Set();
+  for (const look of outfits) {
+    if (!Array.isArray(look?.ids) || !look.ids.length ||
+        look.ids.some((id) => typeof id !== "string" || !/^[a-f0-9-]{36}$/.test(id)) ||
+        new Set(look.ids).size !== look.ids.length ||
+        look.key !== [...look.ids].sort().join(",") || keys.has(look.key) ||
+        typeof look.title !== "string" || typeof look.reason !== "string" ||
+        [look.created, look.favorite, look.later].some((flag) => typeof flag !== "boolean") ||
+        !(look.created || look.favorite || look.later)) throw Error("Invalid outfit in backup.");
+    keys.add(look.key);
+  }
+  const pictured = new Set();
+  for (const preview of previews) {
+    if (!keys.has(preview?.id) || pictured.has(preview.id) ||
+        typeof preview.photo !== "string" || !/^data:image\/jpeg;base64,[A-Za-z0-9+/]+=*$/.test(preview.photo)) {
+      throw Error("Invalid outfit photo in backup.");
+    }
+    pictured.add(preview.id);
+    const img = new Image();
+    img.src = preview.photo;
+    await img.decode();
+  }
+  return { outfits, previews };
 }

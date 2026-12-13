@@ -47,8 +47,10 @@ test("light pieces in heat", () => {
 });
 test("rain prioritizes waterproof footwear and jacket", () => {
   const jacket = item("Rain jacket");
-  for (const r of outfits([...all, jacket], wet)) {
-    assert.ok(r.pieces.includes(boots));
+  const results = outfits([...all, jacket], wet);
+  assert.ok(results[0].pieces.includes(boots));
+  for (const r of results) {
+    assert.ok(!(r.pieces.includes(boots) && r.pieces.includes(shorts)));
     assert.ok(r.pieces.includes(jacket));
   }
 });
@@ -100,4 +102,13 @@ test("weather explanations describe only layers in the outfit", () => {
     assert.ok(!r.pieces.includes(coat));
     assert.doesNotMatch(r.reason, /layer/i);
   }
+});
+
+test("quick picks exclude boots with athletic bottoms", () => {
+  const sweats = item("Sweatpants"),
+    brownBoots = item("Boots", "Brown"),
+    sneakers = item("Sneakers");
+  for (const look of outfits([tee, sweats, brownBoots, sneakers]))
+    assert.ok(!look.pieces.includes(brownBoots));
+  assert.deepEqual(outfits([tee, sweats, brownBoots]), []);
 });

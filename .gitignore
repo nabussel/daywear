@@ -4,3 +4,5 @@ public/vision.onnx*
 .DS_Store
 .env*
 daywear-*.json
+vendor/siwc-local-0.1.0.tgz
+vendor/siwc-local-0.1.0-daywear.1.tgz

@@ -4,9 +4,7 @@ Daywear is a personal wardrobe web app for a phone or desktop browser. I built i
 
 ## Demo video
 
-**Link pending.** The walkthrough covers the closet, daily outfit suggestions, outfit editing, Shopping Ideas, and Shop Check on a phone.
-
-<!-- Replace the pending line with [Watch the Daywear demo](VIDEO_URL). -->
+The 7-minute walkthrough covers the closet, daily outfit suggestions, outfit editing, Shopping Ideas, and Shop Check on an iPhone. [Download the original Daywear demo (MOV)](https://github.com/nabussel/daywear/releases/download/final-project-demo/Agentic.Programming.Video.Part.2.mov).
 
 ## Run locally
 

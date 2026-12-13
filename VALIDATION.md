@@ -1,18 +1,18 @@
 # Daywear final project validation results
 
-## What passed on December 11, 2026
+## What passed on December 12, 2026
 
 I tested the production build on macOS with Node.js 24.12.0. Playwright opened Daywear in Chromium and WebKit and used fresh browser profiles with test data.
 
 | Check | Result |
 | --- | --- |
 | Node.js tests of Daywear logic | 31 passed |
-| Playwright smoke tests | 6 scenarios per browser, 12 passed |
+| Playwright smoke tests | 7 scenarios per browser, 14 passed |
 | Expanded Playwright workflows | 20 scenarios per browser, 40 passed |
 | Full Playwright walkthrough | Passed in both browsers |
 | Production build | Passed |
 
-The expanded suite brought browser coverage to **26 individually named scenarios in each browser**, plus a longer walkthrough in each. Several scenarios intentionally triggered errors and checked that Daywear stayed usable. The weather outage in the walkthrough is an intentionally simulated HTTP 503.
+The expanded suite brought browser coverage to **27 individually named scenarios in each browser**, plus a longer walkthrough in each. Several scenarios intentionally triggered errors and checked that Daywear stayed usable. The weather outage in the walkthrough is an intentionally simulated HTTP 503.
 
 ## What happened in the browser tests
 
@@ -21,6 +21,7 @@ Every scenario below passed in both Chromium and WebKit.
 | Area | Scenario | Observed result |
 | --- | --- | --- |
 | Startup | Opened all five tabs in a 320-pixel-wide browser. | Each tab had a heading, the page fit the viewport, and opening the app made no stylist request. |
+| Sample closet | Imported the public sample backup and tried Quick picks with the jeans. | Six distinct garment photos appeared. Both saved collections loaded, and Quick picks kept the selected jeans without a stylist sign-in. |
 | Closet | Selected Tops, an empty category, then All. | Only matching cards appeared. The empty category had an explanation, and All restored the full grid. |
 | Closet | Searched for a garment from Ideas using mixed case and multiple terms. | Search narrowed to the correct item and opened its detail card. |
 | Closet | Filled in tags and tried to save without a photo. | Daywear requested a photo and left the closet empty. |

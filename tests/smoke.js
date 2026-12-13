@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
 import {
   action,
   card,
@@ -13,6 +14,54 @@ import {
 } from "./browser-fixtures.js";
 
 runBrowserChecks((smoke) => {
+  smoke(
+    "the public sample closet imports and supplies Quick picks without signing in",
+    async (page) => {
+      const sample = await readFile(
+        new URL("../sample-closet.json", import.meta.url),
+      );
+      const { items } = JSON.parse(sample);
+      assert.equal(new Set(items.map((item) => item.photo)).size, 6);
+      await page.goto(url);
+      await action(page, "Settings").click();
+      await upload(
+        page,
+        "#restore",
+        "sample-closet.json",
+        "application/json",
+        sample,
+      );
+      await action(page, "Confirm import").click();
+      await text(page, "Backup imported").waitFor();
+      await tab(page, "Closet");
+      assert.equal(await page.locator(".grid .card").count(), 6);
+      await card(
+        page,
+        items.find((item) => item.type === "Jeans"),
+      ).click();
+      await action(page, "Quick picks").click();
+      const looks = page.getByRole("dialog").locator("article");
+      await looks.first().waitFor();
+      for (const look of await looks.all()) {
+        assert.equal(
+          await look
+            .getByRole("button", { name: "Straight blue jeans", exact: true })
+            .count(),
+          1,
+        );
+      }
+      await action(page, "Close").click();
+      await tab(page, "Outfits");
+      await page.locator('[data-mode="favorites"]').click();
+      await page
+        .getByRole("heading", { name: "Navy knit and denim" })
+        .waitFor();
+      await page.locator('[data-mode="later"]').click();
+      await page
+        .getByRole("heading", { name: "Olive layer and charcoal chinos" })
+        .waitFor();
+    },
+  );
   smoke(
     "first launch opens all five views at 320 px and makes no stylist request",
     async (page) => {

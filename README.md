@@ -1,6 +1,6 @@
 # Daywear
 
-Daywear is a personal wardrobe web app for a phone or desktop browser. Photograph a garment, confirm the suggested tags, and save a card. Use your closet to build outfits, check a possible purchase, or find specific products that fit your wardrobe.
+Daywear is a personal wardrobe web app for a phone or desktop browser. I built it to help me decide what to wear each day using clothes I already own. It builds outfits from my wardrobe, accounts for the forecast, and helps me decide whether a new purchase would work with my clothes.
 
 ## Demo video
 
@@ -21,6 +21,14 @@ npm run preview -- --port 4182
 Open the printed Network URL on a phone connected to the same trusted Wi-Fi. Keep the computer awake and the server running. For local development use `npm run dev`. The first build or development start downloads the model if needed and verifies its SHA-256 checksum. The image model and WebAssembly runtime total about 100 MB. Model caching depends on the browser and available storage. Closet management and Quick picks work without signing in. The ChatGPT stylist runs through the macOS server and requires a connected ChatGPT account.
 
 The static build supports closet management and Quick picks on hosts that accept the model file. Use the macOS server for the ChatGPT stylist and phone pairing. Keep the same address for ongoing use. Each browser and site origin has its own wardrobe, including when the address or port changes. Before moving, use **Settings → Export closet**, keep the file somewhere safe, then use **Import closet** at the new address. Backup files contain personal garment photos and tags, saved outfits, and any previews for those outfits. Import validates the file, updates matching records, and preserves unrelated items and outfits. The city is a local preference and can be set again.
+
+## Try it with a sample closet
+
+Download [sample-closet.json](sample-closet.json) from GitHub using **Download raw file**. Open Daywear in a fresh browser profile and choose **Settings → Import closet**. Confirm the import to load six sample garments and two saved outfits. The sample photos are AI-generated.
+
+- Open the jeans in **Closet → Quick picks** and check that every result includes them.
+- Open **Outfits** and edit a sample outfit. Remove a piece, then check that the garment is still available in **Closet**.
+- Open **Favorited** or **For later** to see how the saved outfits are organized. These checks work without a ChatGPT sign-in.
 
 ## How it works
 
